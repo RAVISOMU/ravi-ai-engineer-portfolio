@@ -29,3 +29,35 @@
 .experience-main li{padding-left:3px;margin:4px 0}
 .experience-main li::marker{color:var(--cyan)}
 @media(max-width:720px){.experience-card{padding:21px 17px;grid-template-columns:14px minmax(0,1fr);gap:12px}.experience-heading{display:block}.experience-period{display:inline-block;margin-top:10px}.experience-heading h3{font-size:17px}.experience-main ul{padding-left:15px}}
+
+
+/* Education and certification sections: additive styles matching the existing portfolio theme. */
+.education-section,.certifications-section{border-top:1px solid var(--line)}
+.education-list{display:grid;gap:13px;margin-top:38px}
+.education-card{display:grid;grid-template-columns:22px minmax(0,1fr);gap:18px;padding:23px 27px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(15,24,41,.92),rgba(10,16,29,.92))}
+.education-marker{position:relative;display:flex;justify-content:center}
+.education-marker:before{content:"";position:absolute;top:8px;bottom:-35px;width:1px;background:rgba(114,234,219,.24)}
+.education-card:last-child .education-marker:before{display:none}
+.education-marker span{width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(114,234,219,.35);z-index:1}
+.education-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.education-heading h3{font-size:17px;letter-spacing:-.035em;margin:0 0 5px}
+.education-institution{font-size:11px;color:var(--cyan);margin:0}
+.education-period,.certification-date{font:9px var(--mono);color:#8fa3c1;border:1px solid var(--line);padding:6px 8px;border-radius:5px;white-space:nowrap}
+.education-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;color:#91a2bb;font-size:10px}
+.education-meta span+span:before{content:"•";color:var(--cyan);margin-right:18px}
+.certification-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:38px}
+.certification-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(15,24,41,.96),rgba(10,16,29,.96));transition:border-color .25s,transform .25s}
+.certification-card:hover{border-color:rgba(114,168,255,.36);transform:translateY(-3px)}
+.certificate-preview{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 45%,rgba(82,112,164,.2),transparent 68%),#0a1221;color:#7185a2;font:8px var(--mono);letter-spacing:.04em}
+.certificate-preview-mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(114,168,255,.35);border-radius:10px;color:var(--cyan);font:12px var(--mono);background:rgba(114,168,255,.07)}
+.certification-content{padding:19px 20px 21px}
+.certification-topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.certification-provider{font:8px var(--mono);letter-spacing:.08em;color:var(--cyan)}
+.certification-date{font-size:8px;padding:5px 6px}
+.certification-content h3{font-size:15px;line-height:1.5;letter-spacing:-.025em;margin:0 0 7px}
+.certification-issuer{font-size:10px;color:#91a2bb;margin:0 0 17px}
+.certificate-link{display:inline-flex;align-items:center;gap:7px;color:#b9d5ff;font-size:10px;font-weight:700;text-decoration:none}
+.certificate-link span{color:var(--cyan);font-size:14px;transition:transform .2s}
+.certificate-link:hover span{transform:translate(2px,-2px)}
+@media(max-width:1000px){.certification-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.education-card{padding:20px 17px;grid-template-columns:14px minmax(0,1fr);gap:12px}.education-heading{display:block}.education-period{display:inline-block;margin-top:10px}.education-heading h3{font-size:16px}.education-meta{line-height:1.7}.education-meta span+span:before{margin-right:9px}.certification-grid{grid-template-columns:1fr}.certificate-preview{min-height:130px}}
