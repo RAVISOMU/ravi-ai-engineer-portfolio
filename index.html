@@ -14,6 +14,11 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
+<link rel="stylesheet" href="scene3d.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="scene3d.js"></script>
+<link rel="stylesheet" href="resume.css">
+<script defer src="resume.js"></script>
 </head>
 <body>
   <div class="site-shell">
@@ -21,7 +26,7 @@
       <a class="brand" href="#home" aria-label="Ravi Somu home"><span class="brand-mark">RS</span><span>Ravi Somu<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span></button>
       <nav id="main-nav" class="nav">
-        <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="https://drive.google.com/file/d/138F_UMKWGxTbZWgZHM26BDGMykPhcZzg/view?usp=sharing" download>Resume</a>
+        <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#about">About</a><a href="assets/Ravi_Somu_AI_Engineer.pdf" data-resume>Resume</a>
         <a class="nav-cta" href="#contact">Let's connect <span>↗</span></a>
       </nav>
     </header>
@@ -29,7 +34,7 @@
     <main>
       <section class="hero section" id="home">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="status-dot"></span> AI ENGINEERING · COMPUTER VISION · GENAI</div>
+          <div class="eyebrow"><span class="status-dot"></span> AI/ML ENGINEERING · GENAI · COMPUTER VISION</div>
           <h1>Building AI that<br><span class="gradient-text">works in the real world.</span></h1>
           <p class="hero-lede">I'm Ravi Somu, an AI engineer focused on turning computer vision, LLMs, and machine learning into practical systems — from industrial inspection to retrieval-augmented assistants and predictive maintenance.  Interested in applying these technologies to solve real-world industrial challenges, enhance automation, improve decision-making, and advance AI-driven solutions</p>
           <div class="hero-actions">
@@ -53,22 +58,23 @@
       <section class="section work-section" id="work">
         <div class="section-heading">
           <div><div class="eyebrow">01 / SELECTED WORK</div><h2>Projects with a purpose.</h2></div>
-          <p>A mix of industrial deployments, applied ML, and systems in active development. Each case study highlights the problem, engineering approach, and current status.</p>
+          <p>A mix of industrial deployments, applied ML, and systems in active development. Each case study highlights the problem, engineering approach.</p>
         </div>
         <div class="project-grid">
-          <article class="project-card project-featured">
-            <div class="project-art art-vision">
-              <div class="art-top"><span>INDUSTRIAL AI / 001</span><span class="art-status"><i></i> ENGINEERING EXPERIENCE</span></div>
-              <div class="inspection-scene"><div class="part part-main"><span></span></div><div class="scan-line"></div><div class="measure measure-x">Ø / PROFILE</div><div class="measure measure-y">EDGE</div><div class="roi roi-one"></div><div class="roi roi-two"></div></div>
-              <div class="art-footer"><span>IMAGE ACQUISITION</span><span>FEATURE EXTRACTION</span><span>OK / NG</span></div>
+
+          <article class="project-card">
+            <div class="project-art art-predict">
+              <div class="art-top"><span>APPLIED ML / 001</span><span class="status-label status-progress">Professional Experience</span></div>
+              <div class="chart-panel"><div class="chart-legend"><span><i class="legend-a"></i> HEALTH SIGNAL</span><span><i class="legend-b"></i> ANOMALY SCORE</span></div><svg viewBox="0 0 440 170" role="img" aria-label="Illustrative machine health trend, not real model output"><g class="chart-grid"><path d="M20 25H425M20 65H425M20 105H425M20 145H425"/></g><path class="chart-area" d="M20 122 C50 118 58 92 83 99 S122 118 147 88 S180 100 204 75 S245 86 269 56 S308 82 331 47 S376 63 425 23 L425 145 L20 145Z"/><path class="chart-line" d="M20 122 C50 118 58 92 83 99 S122 118 147 88 S180 100 204 75 S245 86 269 56 S308 82 331 47 S376 63 425 23"/><path class="chart-threshold" d="M20 55H425"/></svg><div class="chart-axis"><span>TIME →</span><span>ILLUSTRATIVE VISUAL</span></div></div>
+              <div class="art-footer"><span>ANOMALY DETECTION</span><span>RUL ESTIMATION</span><span>EXPLANATIONS</span></div>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span class="project-number">01</span><span class="status-label status-experience">Professional experience</span></div>
-              <h3>Industrial Machine Vision & Quality Inspection</h3>
-              <p>Rule-based and AI-assisted inspection workflows for industrial components, combining image processing, geometric measurement, OCR, and recipe-driven decisions.</p>
-              <div class="tag-list"><span>Python</span><span>FastAPI</span><span>OpenCV</span><span>YOLO</span><span>Detectron2</span><span>Industrial Cameras</span><span>Metrology</span></div>
-              <!--<div class="project-repo-action"><a class="button button-secondary repo-button" href="https://github.com/RAVISOMU/YOUR-REPOSITORY-1" target="_blank" rel="noreferrer" data-placeholder-link>View source on GitHub <span>↗</span></a></div>-->
-              <details class="case-details"><summary>Explore the engineering approach <span>＋</span></summary><div class="details-body"><b>Problem</b><p>Make repeatable, part-specific inspections under real production constraints.</p><b>Approach</b><p>Camera-triggered acquisition, configurable ROIs and masters, edge/shape analysis, dimensional checks, OCR where applicable, and tolerance-based OK/NG logic.</p><b>Engineering considerations</b><p>Lighting, focus, calibration, part positioning, measurement uncertainty, false positives, and clear inspection overlays all affect reliability.</p><b>Scope note</b><p>Examples reflect professional project experience. Plant-specific imagery and confidential implementation details are intentionally excluded.</p></div></details>
+              <div class="project-topline"><span class="project-number">01</span><span class="status-label status-progress">Professional Experience</span></div>
+              <h3>Predictive Maintenance ML Platform</h3>
+              <p>A modular model-serving workflow that combines anomaly detection, remaining useful life estimation, and feature-level explanations for machine health data.</p>
+              <div class="tag-list"><span>Python</span><span>FastAPI</span><span>PyTorch</span><span>Isolation Forest</span><span>XGBoost Classifier</span><span>XGBoost Regressor</span><span>SHAP</span></div>
+              <!--<div class="project-repo-action"><a class="button button-secondary repo-button" href="https://github.com/RAVISOMU/YOUR-REPOSITORY-3" target="_blank" rel="noreferrer" data-placeholder-link>View source on GitHub <span>↗</span></a></div>-->
+              <details class="case-details"><summary>Explore the engineering approach <span>＋</span></summary><div class="details-body"><b>Model design</b><p>Isolation Forest + XGBoost Classifier for anomaly signals; XGBoost Regressor for remaining useful life estimation; SHAP and trend information to support interpretation.</p><b>Serving workflow</b><p>Device-specific model artifacts, input validation, prediction endpoints, health/status checks, and model reload operations.</p></div></details>
             </div>
           </article>
 
@@ -83,24 +89,24 @@
               <h3>Help Desk LLM Chatbot with RAG</h3>
               <p>A document-grounded assistant designed to answer support questions using a searchable knowledge base instead of relying only on model memory.</p>
               <div class="tag-list"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>Embeddings</span><span>LLM</span></div>
-              <div class="project-repo-action"><a class="button button-secondary repo-button" href="https://github.com/RAVISOMU/help-llm-chatbot" target="_blank" rel="noreferrer" data-placeholder-link>View source on GitHub <span>↗</span></a></div>
+             <!-- <div class="project-repo-action"><a class="button button-secondary repo-button" href="https://github.com/RAVISOMU/help-llm-chatbot" target="_blank" rel="noreferrer" data-placeholder-link>View source on GitHub <span>↗</span></a></div> -->
               <details class="case-details"><summary>Explore the engineering approach <span>＋</span></summary><div class="details-body"><b>Pipeline</b><p>Ingest help documents, split content into chunks, generate embeddings, index them in ChromaDB, retrieve relevant context, and construct a grounded response.</p><b>Application layer</b><p>FastAPI query endpoint with bounded conversation history and configurable retrieval settings.</p><b>Grounding & context control</b><p>Uses retrieved help-document context to keep responses relevant to the knowledge base, with bounded conversation history and configurable retrieval settings to control context size and reduce unrelated answers.</p></div></details>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-art art-predict">
-              <div class="art-top"><span>APPLIED ML / 003</span><span class="status-label status-progress">Professional Experience</span></div>
-              <div class="chart-panel"><div class="chart-legend"><span><i class="legend-a"></i> HEALTH SIGNAL</span><span><i class="legend-b"></i> ANOMALY SCORE</span></div><svg viewBox="0 0 440 170" role="img" aria-label="Illustrative machine health trend, not real model output"><g class="chart-grid"><path d="M20 25H425M20 65H425M20 105H425M20 145H425"/></g><path class="chart-area" d="M20 122 C50 118 58 92 83 99 S122 118 147 88 S180 100 204 75 S245 86 269 56 S308 82 331 47 S376 63 425 23 L425 145 L20 145Z"/><path class="chart-line" d="M20 122 C50 118 58 92 83 99 S122 118 147 88 S180 100 204 75 S245 86 269 56 S308 82 331 47 S376 63 425 23"/><path class="chart-threshold" d="M20 55H425"/></svg><div class="chart-axis"><span>TIME →</span><span>ILLUSTRATIVE VISUAL</span></div></div>
-              <div class="art-footer"><span>ANOMALY DETECTION</span><span>RUL ESTIMATION</span><span>EXPLANATIONS</span></div>
+          <article class="project-card project-featured">
+            <div class="project-art art-vision">
+              <div class="art-top"><span>INDUSTRIAL AI / 003/span><span class="art-status"><i></i> ENGINEERING EXPERIENCE</span></div>
+              <div class="inspection-scene"><div class="part part-main"><span></span></div><div class="scan-line"></div><div class="measure measure-x">Ø / PROFILE</div><div class="measure measure-y">EDGE</div><div class="roi roi-one"></div><div class="roi roi-two"></div></div>
+              <div class="art-footer"><span>IMAGE ACQUISITION</span><span>FEATURE EXTRACTION</span><span>OK / NG</span></div>
             </div>
             <div class="project-content">
-              <div class="project-topline"><span class="project-number">03</span><span class="status-label status-progress">Professional Experience</span></div>
-              <h3>Predictive Maintenance ML Platform</h3>
-              <p>A modular model-serving workflow that combines anomaly detection, remaining useful life estimation, and feature-level explanations for machine health data.</p>
-              <div class="tag-list"><span>Python</span><span>FastAPI</span><span>PyTorch</span><span>AutoEncoder</span><span>HDBSCAN</span><span>XGBoost</span><span>SHAP</span></div>
-              <!--<div class="project-repo-action"><a class="button button-secondary repo-button" href="https://github.com/RAVISOMU/YOUR-REPOSITORY-3" target="_blank" rel="noreferrer" data-placeholder-link>View source on GitHub <span>↗</span></a></div>-->
-              <details class="case-details"><summary>Explore the engineering approach <span>＋</span></summary><div class="details-body"><b>Model design</b><p>Sequence autoencoder + HDBSCAN for anomaly signals; XGBoost for remaining useful life estimation; SHAP and trend information to support interpretation.</p><b>Serving workflow</b><p>Device-specific model artifacts, input validation, prediction endpoints, health/status checks, and model reload operations.</p><b>Status</b><p>Active development and validation. The chart above is illustrative and does not represent measured production data or model performance.</p></div></details>
+              <div class="project-topline"><span class="project-number">03</span><span class="status-label status-experience">Professional experience</span></div>
+              <h3>Industrial Machine Vision & Quality Inspection</h3>
+              <p>Rule-based and AI-assisted inspection workflows for industrial components, combining image processing, geometric measurement, OCR, and recipe-driven decisions.</p>
+              <div class="tag-list"><span>Python</span><span>FastAPI</span><span>OpenCV</span><span>YOLO</span><span>Detectron2</span><span>Industrial Cameras</span><span>Metrology</span></div>
+              <!--<div class="project-repo-action"><a class="button button-secondary repo-button" href="https://github.com/RAVISOMU/YOUR-REPOSITORY-1" target="_blank" rel="noreferrer" data-placeholder-link>View source on GitHub <span>↗</span></a></div> -->
+              <details class="case-details"><summary>Explore the engineering approach <span>＋</span></summary><div class="details-body"><b>Problem</b><p>Make repeatable, part-specific inspections under real production constraints.</p><b>Approach</b><p>Camera-triggered acquisition, configurable ROIs and masters, edge/shape analysis, dimensional checks, OCR where applicable, and tolerance-based OK/NG logic.</p><b>Engineering considerations</b><p>Lighting, focus, calibration, part positioning, measurement uncertainty, false positives, and clear inspection overlays all affect reliability.</p></div></details>
             </div>
           </article>
 
@@ -113,7 +119,7 @@
             <div class="project-content">
               <div class="project-topline"><span class="project-number">04</span><span class="status-label status-progress">Professional Experience</span></div>
               <h3>Manufacturing AI Platform</h3>
-              <p>A developing concept for connecting manufacturing data, vision results, knowledge retrieval, and root-cause workflows through orchestrated AI tools.</p>
+              <p>This connects manufacturing data, anamoly detection, knowledge retrieval and root-cause workflows through orchestrated AI tools.</p>
               <div class="tag-list"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>RAG</span><span>Tool Calling</span><span>MCP</span><span>LLM</span></div>
               <!--<div class="project-repo-action"><a class="button button-secondary repo-button" href="https://github.com/RAVISOMU/YOUR-REPOSITORY-4" target="_blank" rel="noreferrer" data-placeholder-link>View source on GitHub <span>↗</span></a></div>-->
               <details class="case-details"><summary>Explore the engineering approach <span>＋</span></summary><div class="details-body"><b>Architecture direction</b><p>Route requests to specialized data, vision, knowledge-retrieval, and root-cause analysis capabilities using LangGraph-based orchestration, with explicit workflow state and traceable outputs.</p><b>Agent orchestration</b><p>Coordinate specialized agents through state-managed workflows, conditional routing, tool calling, and controlled handoffs to execute multi-step manufacturing tasks.</p><b>MCP & tool integration</b><p>Use Model Context Protocol (MCP) concepts to connect agents with tools and external capabilities through structured tool interactions.</p><b>Reliability & control</b><p>Apply typed tool inputs, bounded retries, permission checks, human approval for consequential actions, and audit-friendly workflow state.</p></div></details>
@@ -129,10 +135,10 @@
             <div class="project-content">
               <div class="project-topline"><span class="project-number">05</span><span class="status-label status-built">Professional Experience</span></div>
               <h3>YOLO Classfication | Object Detection | Instance Segmentation</h3>
-              <p>A computer vision assessment covering dataset preparation, model training, inference outputs, confidence thresholds, and the practical limitations of synthetic data.</p>
+              <p>To cover dataset preparation, model training, inference outputs, confidence thresholds, and the practical limitations of data.</p>
               <div class="tag-list"><span>YOLO</span><span>Python</span><span>Dataset Prep</span><span>Model Training</span><span>Evaluation</span><span>Deployment</span></div>
               <!--<div class="project-repo-action"><a class="button button-secondary repo-button" href="https://github.com/RAVISOMU/YOUR-REPOSITORY-5" target="_blank" rel="noreferrer" data-placeholder-link>View source on GitHub <span>↗</span></a></div>-->
-              <details class="case-details"><summary>Explore the engineering approach <span>＋</span></summary><div class="details-body"><b>Workflow</b><p>Prepare labeled data, train a baseline model, run inference, inspect false positives, and tune confidence thresholds against representative samples.</p><b>Deployment consideration</b><p>Pixel measurements only become physical measurements after suitable calibration under controlled camera geometry and a fixed or otherwise modeled working distance.</p><b>Scope note</b><p>Detection values in the artwork are illustrative, not reported evaluation results.</p></div></details>
+              <details class="case-details"><summary>Explore the engineering approach <span>＋</span></summary><div class="details-body"><b>Workflow</b><p>Prepare labeled data, train a baseline model, run inference, inspect false positives, and tune confidence thresholds against representative samples.</p><b>Deployment consideration</b><p>Pixel measurements only become physical measurements after suitable calibration under controlled camera geometry and a fixed or otherwise modeled working distance.</p></div></details>
             </div>
           </article>
         </div>
@@ -142,7 +148,7 @@
       <section class="section experience-section" id="experience">
         <div class="section-heading">
           <div><div class="eyebrow">02 / PROFESSIONAL EXPERIENCE</div><h2>Building AI for real-world systems.</h2></div>
-          <p>Experience across industrial computer vision, production inspection workflows, and applied machine learning. Project details are summarized at a level that respects client confidentiality.</p>
+          <p>Experience across Generative AI, Computer Vision, and applied machine learning.</p>
         </div>
         <div class="experience-list">
           <article class="experience-card">
@@ -154,11 +160,11 @@
               </div>
               <p class="experience-summary">Developing Predictive Maintenance ML Platform that combines anamoly detection, Defect Mapping, RUL estimation and explanations for live machine data. Developing rule-based and AI-assisted industrial machine vision solutions tailored to client inspection requirements, using industrial cameras, Python, and OpenCV.</p>
               <ul>
+                <li>Developing Data LLM Chatbot using Ollama-based Large Language Models for manufacturing analytics.</li>
+                <li>Developing Help LLM Chatbot using Retrieval-Augmented Generation (RAG) for product documentation and user assistance.</li>
                 <li>Build camera-based inspection workflows for component presence, appearance, dimensional measurement, geometric checks, and OCR/marking verification where applicable.</li>
                 <li>Implement recipe-driven inspection logic with regions of interest, master references, edge and shape analysis, tolerance checks, and OK/NG decisions.</li>
                 <li>Consider practical production constraints such as lighting, focus, calibration, part positioning, measurement uncertainty, and false-positive reduction.</li>
-                <li>Developing Data LLM Chatbot using Ollama-based Large Language Models for manufacturing analytics.</li>
-                <li>Developing Help LLM Chatbot using Retrieval-Augmented Generation (RAG) for product documentation and user assistance.</li>
               </ul>
               <div class="tag-list"><span>Python</span><span>FastAPI</span><span>AIML</span><span>GenAI</span><span>Computer Vision</span><span>LLM</span><span>RAG</span><span>NLP</span><span>LangGraph</span><span>MCP</span><span>OpenCV</span><span>Industrial Cameras</span><span>Image Processing</span><span>YOLO</span><span>Metrology</span><span>OCR</span></div>
             </div>
@@ -183,9 +189,22 @@
         </div>
       </section>
 
+      <section class="section expertise-section" id="expertise">
+        <div class="section-heading">
+          <div><div class="eyebrow">03 / TECHNICAL TOOLKIT</div><h2>From model to system.</h2></div>
+          <p>I work across the application layers required to turn AI capabilities into usable engineering solutions.</p>
+        </div>
+        <div class="expertise-grid">
+          <div class="expertise-card"><div class="expertise-icon">◉</div><h3>Computer Vision</h3><p>Training and Evaluating Neural Networks, Image processing, detection, geometry, inspection logic, calibration, and camera-based workflows.</p><div class="tag-list"><span>OpenCV</span><span>YOLO</span><span>Classification</span><span>Detection</span><span>Segmentation</span><span>PyTorch</span><span>OCR</span></div></div>
+          <div class="expertise-card"><div class="expertise-icon">⌘</div><h3>GenAI & Retrieval</h3><p>Document ingestion, chunking, embeddings, retrieval, prompt design, and grounded assistant patterns.</p><div class="tag-list"><span>LLMs</span><span>RAG</span><span>NLP</span><span>Vector Databases</span><span>Tool Calling</span><span>Prompt Evaluation</span><span>Prompt Engineering</span><span>Prompt Caching</span></div></div>
+          <div class="expertise-card"><div class="expertise-icon">⌁</div><h3>ML Engineering</h3><p>Training and inference pipelines, anomaly detection, model serving, validation, and interpretability.</p><div class="tag-list"><span>scikit-learn</span><span>RandomForest</span><span>AutoEncoders</span><span>Isolation Forest</span><span>XGBoost</span><span>HDBSCAN</span><span>SHAP</span></div></div>
+          <div class="expertise-card"><div class="expertise-icon">⌬</div><h3>Backend & Orchestration</h3><p>API design, stateful workflows, tool integration, containerization, and deployment-oriented design.</p><div class="tag-list"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MCP</span><span>Amazon Bedrock</span><span>Docker</span><span>Kubernetes</span></div></div>
+        </div>
+      </section>
+
       <section class="section education-section" id="education">
         <div class="section-heading">
-          <div><div class="eyebrow">EDUCATION</div><h2>Academic foundation.</h2></div>
+          <div><div class="eyebrow">04 / EDUCATION</div><h2>Academic foundation.</h2></div>
           <p>My academic background in electronics, communication, mathematics, and science.</p>
         </div>
         <div class="education-list">
@@ -224,10 +243,19 @@
 
       <section class="section certifications-section" id="certifications">
         <div class="section-heading">
-          <div><div class="eyebrow">CERTIFICATIONS</div><h2>Learning in practice.</h2></div>
+          <div><div class="eyebrow">05 / CERTIFICATIONS</div><h2>Learning in practice.</h2></div>
           <p>Courses and credentials that support my work across AI, software development, and web technologies.</p>
         </div>
         <div class="certification-grid">
+          <article class="certification-card">
+            <a class="certificate-preview certificate-preview-link" href="assets/certificates/nasscom-python-ai-programming.webp" target="_blank" rel="noopener noreferrer" aria-label="Open FutureSkillsPrime certificate"><img src="assets/certificates/nasscom-python-ai-programming.webp" alt="Future Skills Prime NASSCOM: Python Programming for AI certificate" loading="lazy"></a>
+            <div class="certification-content">
+              <div class="certification-topline"><span class="certification-provider">Future Skills Prime NASSCOM</span><span class="certification-date">Dec 2026</span></div>
+              <h3>Future Skills Prime NASSCOM: Python Programming for AI certificate</h3>
+              <p class="certification-issuer">futureskills prime|NASSCOM</p>
+              <a class="certificate-link" href="https://fsp-assessment-certificates.s3.ap-southeast-1.amazonaws.com/%27/s3/buckets/fsp-assessment-certificates%27/Somu%2BVenkata%2BRavi_169090318.pdf" target="_blank" rel="noopener noreferrer">Verify credential <span>↗</span></a>
+            </div>
+          </article>
           <article class="certification-card">
             <a class="certificate-preview certificate-preview-link" href="assets/certificates/nasscom-genai-program.webp" target="_blank" rel="noopener noreferrer" aria-label="Open FutureSkillsPrime certificate"><img src="assets/certificates/nasscom-genai-program.webp" alt="Future Skills Prime NASSCOM: Gen AI certificate" loading="lazy"></a>
             <div class="certification-content">
@@ -235,6 +263,15 @@
               <h3>Future Skills Prime NASSCOM: Gen AI certificate</h3>
               <p class="certification-issuer">futureskills prime|NASSCOM</p>
               <a class="certificate-link" href="https://fsp-assessment-certificates.s3.ap-southeast-1.amazonaws.com/%27/s3/buckets/fsp-assessment-certificates%27/Somu%2BVenkata%2BRavi_168789388.pdf" target="_blank" rel="noopener noreferrer">Verify credential <span>↗</span></a>
+            </div>
+          </article>
+          <article class="certification-card">
+            <a class="certificate-preview certificate-preview-link" href="assets/certificates/claude-amazon-bedrock.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Claude Academy certificate"><img src="assets/certificates/claude-amazon-bedrock.webp" alt="Claude Academy: Claude with Amazon Bedrock certificate" loading="lazy"></a>
+            <div class="certification-content">
+              <div class="certification-topline"><span class="certification-provider">CLAUDE AI</span><span class="certification-date">Dec 2026</span></div>
+              <h3>Claude Academy: Claude with Amazon Bedrock</h3>
+              <p class="certification-issuer">Claude AI</p>
+              <a class="certificate-link" href="https://academy.claude.com/verify/6c0a9bebf92fc9e370df723c07b2577a" target="_blank" rel="noopener noreferrer">Verify credential <span>↗</span></a>
             </div>
           </article>
           <article class="certification-card">
@@ -267,21 +304,8 @@
         </div>
       </section>
 
-      <section class="section expertise-section" id="expertise">
-        <div class="section-heading">
-          <div><div class="eyebrow">03 / TECHNICAL TOOLKIT</div><h2>From model to system.</h2></div>
-          <p>I work across the application layers required to turn AI capabilities into usable engineering solutions.</p>
-        </div>
-        <div class="expertise-grid">
-          <div class="expertise-card"><div class="expertise-icon">◉</div><h3>Computer Vision</h3><p>Image processing, detection, geometry, inspection logic, calibration, and camera-based workflows.</p><div class="tag-list"><span>OpenCV</span><span>YOLO</span><span>Classification</span><span>Detection</span><span>Segmentation</span><span>PyTorch</span><span>OCR</span></div></div>
-          <div class="expertise-card"><div class="expertise-icon">⌘</div><h3>GenAI & Retrieval</h3><p>Document ingestion, chunking, embeddings, retrieval, prompt design, and grounded assistant patterns.</p><div class="tag-list"><span>LLMs</span><span>RAG</span><span>NLP</span><span>Vector Databases</span><span>Ollama</span></div></div>
-          <div class="expertise-card"><div class="expertise-icon">⌁</div><h3>ML Engineering</h3><p>Training and inference pipelines, anomaly detection, model serving, validation, and interpretability.</p><div class="tag-list"><span>scikit-learn</span><span>RandomForest</span><span>AutoEncoders</span><span>XGBoost</span><span>HDBSCAN</span><span>SHAP</span></div></div>
-          <div class="expertise-card"><div class="expertise-icon">⌬</div><h3>Backend & Orchestration</h3><p>API design, stateful workflows, tool integration, containerization, and deployment-oriented design.</p><div class="tag-list"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MCP</span><span>Docker</span></div></div>
-        </div>
-      </section>
-
-      <section class="section approach-section" id="about">
-        <div class="approach-left"><div class="eyebrow">04 / HOW I ENGINEER</div><h2>Useful AI is<br><span class="gradient-text">more than a model.</span></h2><p>My focus is on the full path from problem definition to a system people can operate, validate, and improve.</p></div>
+      <section class="section approach-section">
+        <div class="approach-left"><div class="eyebrow">06 / HOW I ENGINEER</div><h2>Useful AI is<br><span class="gradient-text">more than a model.</span></h2><p>My focus is on the full path from problem definition to a system people can operate, validate, and improve.</p></div>
         <div class="principles">
           <div class="principle"><span>01</span><div><h3>Start with the real constraint</h3><p>Understand data quality, lighting, latency, tolerances, retrieval quality, and the cost of a wrong answer.</p></div></div>
           <div class="principle"><span>02</span><div><h3>Make the workflow observable</h3><p>Keep inputs, outputs, status, model versions, and failure paths explicit enough to debug.</p></div></div>
@@ -289,22 +313,64 @@
         </div>
       </section>
 
-      <section class="section about-section">
-        <div class="about-card"><div class="about-avatar">RS<span></span></div><div class="about-copy"><div class="eyebrow">05 / ABOUT</div><h2>Engineering practical intelligence.</h2><p>I'm an AI and machine vision professional working across industrial inspection and applied AI systems. My interests span computer vision, retrieval-augmented generation, predictive maintenance, and agentic workflows — with a strong focus on clear interfaces between models and real applications.</p><p>This portfolio separates professional experience, built prototypes, and active developments as well.</p></div><div class="about-side"><span class="side-label">CORE FOCUS</span><b>Applied AI</b><b>Reliable APIs</b><b>Production thinking</b><span class="side-line"></span><span class="side-label">BASED IN</span><b>Pune, India</b></div></div>
+      <section class="section about-section" id="about">
+        <div class="about-card"><div class="about-avatar">RS<span></span></div><div class="about-copy"><div class="eyebrow">07 / ABOUT</div><h2>Engineering practical intelligence.</h2><p>I'm a professional AI/ML Engineer working across industrial inspection and applied AI systems. My interests span retrieval-augmented generation, agentic workflows, chatbots, predictive maintenance, and computer vision — with a strong focus on clear interfaces between models and real applications.</p></p></div><div class="about-side"><span class="side-label">CORE FOCUS</span><b>Applied AI</b><b>Reliable APIs</b><b>Production thinking</b><span class="side-line"></span><span class="side-label">BASED IN</span><b>India</b></div></div>
       </section>
 
       <section class="section contact-section" id="contact">
-        <div class="eyebrow">06 / CONTACT</div><h2>Have a meaningful AI problem?<br><span class="gradient-text">Let's talk.</span></h2>
+        <style>
+          .contact-form{max-width:560px;margin:28px auto 0;display:grid;gap:14px;text-align:left}
+          .contact-form label{display:grid;gap:6px;font-size:12px;font-weight:700}
+          .contact-form input,.contact-form textarea{width:100%;font:13px var(--font);color:var(--text);background:var(--panel);border:1px solid rgba(155,177,212,.3);border-radius:7px;padding:12px}
+          .contact-form textarea{min-height:130px;resize:vertical}
+          .contact-form small{font-weight:400;color:var(--muted)}
+          .contact-form button{cursor:pointer;font-family:var(--font)}
+          .contact-form .honey{display:none}
+          #contact .form-status{color:var(--cyan);font-size:13px;margin:0;min-height:1.5em}
+          #contact .contact-actions svg{width:17px;height:17px;flex:none;fill:currentColor}
+          #contact .contact-actions .button{gap:9px}
+        </style>
+        <div class="eyebrow">08 / CONTACT</div><h2>Hiring for AI/ML, GenAI roles?<br><span class="gradient-text">Let's talk.</span></h2>
         <p>I'm interested in AI/ML and GenAI engineering opportunities where practical implementation, thoughtful system design, and continuous improvement matter.</p>
+
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/somuvenkataravi@gmail.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="New message from your portfolio">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://ravi-ai-engineer-portfolio.vercel.app/?sent=1#contact">
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+          <label>Your email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+          <label>Message<textarea name="message" required placeholder="Tell me about the role or project"></textarea></label>
+          <label>Job description <small>Optional. PDF or Word, up to 10 MB.</small><input type="file" name="attachment" accept=".pdf,.doc,.docx"></label>
+          <button class="button button-primary" type="submit">Send message</button>
+          <p class="form-status" role="status"></p>
+        </form>
+
         <div class="contact-actions">
-          <!-- Replace the placeholder links below with your actual profiles before publishing. -->
-          <a class="button button-primary" href="mailto:somuvenkataravi@gmail.com" data-placeholder-link>Contact by email <span>↗</span></a>
-          <a class="button button-secondary" href="https://www.linkedin.com/in/ravisomu1" target="_blank" rel="noreferrer" data-placeholder-link>LinkedIn <span>↗</span></a>
-          <a class="button button-secondary" href="tel:8247233183" data-placeholder-link>Mobile: 8247233183 <span>↗</span></a>
-          <a class="button button-secondary" href="https://github.com/RAVISOMU" target="_blank" rel="noreferrer" data-placeholder-link>GitHub <span>↗</span></a>
-          <a class="button button-secondary" href="https://drive.google.com/file/d/138F_UMKWGxTbZWgZHM26BDGMykPhcZzg/view?usp=sharing" target="_blank" rel="noreferrer" data-placeholder-link> Resume <span>↗</span></a>
+          <a class="button button-primary" href="mailto:somuvenkataravi@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5zm10 8L4.5 7.5v2L12 15l7.5-5.5v-2L12 13z"/></svg>Contact by email</a>
+          <a class="button button-secondary" href="https://www.linkedin.com/in/ravisomu1" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v12H4V9zm2-6a2.3 2.3 0 110 4.600A2.300 2.300 0 016 3zm4 6h3.800v1.700c.6-1 1.9-2 3.900-2 3.500 0 4.300 2.200 4.300 5.300v7h-4v-6.300c0-1.500-.2-2.800-1.900-2.800s-2.100 1.300-2.100 2.900V21h-4V9z"/></svg>LinkedIn</a>
+          <a class="button button-secondary" href="tel:8247233183"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.3 0 .7-.2 1l-2.300 2.200z"/></svg>Mobile: 8247233183</a>
+          <a class="button button-secondary" href="https://github.com/RAVISOMU" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.230.48-2.700-1.070-2.700-1.070-.36-.93-.89-1.170-.89-1.170-.73-.5.05-.49.05-.49.8.06 1.230.83 1.230.83.72 1.220 1.870.87 2.330.66.07-.52.28-.87.5-1.070-1.780-.2-3.640-.89-3.640-3.950 0-.87.31-1.590.82-2.150-.08-.2-.36-1.020.08-2.120 0 0 .67-.21 2.200.82a7.600 7.600 0 014 0c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480v2.200c0 .21.15.46.55.38A8 8 0 008 0z"/></svg>GitHub</a>
+          <a class="button button-secondary" href="assets/Ravi_Somu_AI_Engineer.pdf" data-resume><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6V2zm7 1.500V9h5.500L13 3.500zM9 13v2h8v-2H9zm0 4v2h8v-2H9z"/></svg>Resume</a>
         </div>
+
+        <script>
+          (() => {
+            const form = document.getElementById("contact-form");
+            const file = form.elements.attachment;
+            const status = form.querySelector(".form-status");
+            if (location.protocol.startsWith("http"))
+              form.elements._next.value = location.origin + location.pathname + "?sent=1#contact";
+            if (new URLSearchParams(location.search).has("sent"))
+              status.textContent = "Thank you. Your message has been sent.";
+            file.addEventListener("change", () => {
+              const tooBig = file.files[0] && file.files[0].size > 10 * 1024 * 1024;
+              file.setCustomValidity(tooBig ? "Please choose a file under 10 MB." : "");
+              file.reportValidity();
+            });
+          })();
+        </script>
       </section>
+
     </main>
     <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">RS</span><span>Ravi Somu<span class="brand-dot">.</span></span></a><span>Designed around engineering, not hype.</span><a href="#home">Back to top ↑</a><span class="copyright">© <span id="year"></span> Ravi Somu</span></footer>
   </div>
