@@ -325,7 +325,11 @@
           .contact-form textarea{min-height:130px;resize:vertical}
           .contact-form small{font-weight:400;color:var(--muted)}
           .contact-form button{cursor:pointer;font-family:var(--font)}
-          .contact-form .honey{display:none}
+          .contact-form .honey,.contact-form [hidden]{display:none}
+          .contact-form .file-box{display:flex;align-items:center;gap:8px;margin-top:-8px;background:var(--panel);border:1px solid rgba(155,177,212,.3);border-radius:7px;padding:0 6px 0 0}
+          .contact-form .file-box input{flex:1;min-width:0;border:0;background:none}
+          .contact-form .remove-file{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:16px}
+          .contact-form .remove-file:hover{color:var(--text);background:rgba(155,177,212,.18)}
           #contact .form-status{color:var(--cyan);font-size:13px;margin:0;min-height:1.5em}
           #contact .contact-actions svg{width:17px;height:17px;flex:none;fill:currentColor}
           #contact .contact-actions .button{gap:9px}
@@ -333,14 +337,12 @@
         <div class="eyebrow">08 / CONTACT</div><h2>Hiring for AI/ML, GenAI roles?<br><span class="gradient-text">Let's talk.</span></h2>
         <p>I'm interested in AI/ML and GenAI engineering opportunities where practical implementation, thoughtful system design, and continuous improvement matter.</p>
 
-        <form class="contact-form" id="contact-form" action="https://formsubmit.co/somuvenkataravi@gmail.com" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="New message from your portfolio">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://ravi-ai-engineer-portfolio.vercel.app/?sent=1#contact">
-          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+        <form class="contact-form" id="contact-form">
+          <input type="text" name="company" class="honey" tabindex="-1" autocomplete="off">
           <label>Your email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
           <label>Message<textarea name="message" required placeholder="Tell me about the role or project"></textarea></label>
-          <label>Job description <small>Optional. PDF or Word, up to 10 MB.</small><input type="file" name="attachment" accept=".pdf,.doc,.docx"></label>
+          <label for="jd-file">Job description <small>Optional. PDF or Word, up to 3 MB.</small></label>
+          <div class="file-box"><input id="jd-file" type="file" name="attachment" accept=".pdf,.doc,.docx"><button class="remove-file" type="button" aria-label="Remove file" title="Remove file" hidden>✕</button></div>
           <button class="button button-primary" type="submit">Send message</button>
           <p class="form-status" role="status"></p>
         </form>
@@ -358,21 +360,61 @@
             const form = document.getElementById("contact-form");
             const file = form.elements.attachment;
             const status = form.querySelector(".form-status");
-            if (location.protocol.startsWith("http"))
-              form.elements._next.value = location.origin + location.pathname + "?sent=1#contact";
-            if (new URLSearchParams(location.search).has("sent"))
-              status.textContent = "Thank you. Your message has been sent.";
+            const remove = form.querySelector(".remove-file");
+            const sync = () => { remove.hidden = !file.files.length; };
+            remove.addEventListener("click", () => {
+              file.value = "";
+              file.setCustomValidity("");
+              sync();
+              file.focus();
+            });
+            addEventListener("pageshow", sync);
             file.addEventListener("change", () => {
-              const tooBig = file.files[0] && file.files[0].size > 10 * 1024 * 1024;
-              file.setCustomValidity(tooBig ? "Please choose a file under 10 MB." : "");
+              sync();
+              const tooBig = file.files[0] && file.files[0].size > 3 * 1024 * 1024;
+              file.setCustomValidity(tooBig ? "Please choose a file under 3 MB." : "");
               file.reportValidity();
+            });
+            const toBase64 = (f) => new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result.split(",")[1]);
+              reader.onerror = reject;
+              reader.readAsDataURL(f);
+            });
+            form.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const send = form.querySelector("[type=submit]");
+              send.disabled = true;
+              status.textContent = "Sending…";
+              try {
+                const picked = file.files[0];
+                const response = await fetch("/api/contact", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    email: form.elements.email.value,
+                    message: form.elements.message.value,
+                    company: form.elements.company.value,
+                    file: picked ? { name: picked.name, data: await toBase64(picked) } : null,
+                  }),
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error);
+                form.reset();
+                sync();
+                status.textContent = "Thank you. Your message has been sent.";
+              } catch (error) {
+                status.textContent = "The message could not be sent. Please email me directly.";
+              } finally {
+                send.disabled = false;
+              }
             });
           })();
         </script>
       </section>
 
     </main>
-    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">RS</span><span>Ravi Somu<span class="brand-dot">.</span></span></a><span>Designed around engineering, not hype.</span><a href="#home">Back to top ↑</a><span class="copyright">© <span id="year"></span> Ravi Somu</span></footer>
+    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">RS</span><span>Ravi Somu<span class="brand-dot">.</span></span></a><span>Built to work beyond the demo.</span><a href="#home">Back to top ↑</a><span class="copyright">© <span id="year"></span> Ravi Somu</span></footer>
   </div>
 </body>
 </html>
